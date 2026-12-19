@@ -1,0 +1,88 @@
+{
+  "name": "telegram-media",
+  "author": "itfkybb",
+  "title": "Telegram 消息媒体下载",
+  "description": "解析 t.me 消息链接，提取消息中的视频、图片、语音、文档等直链，交给 Gopeed 下载",
+  "version": "1.0.3",
+  "repository": {
+    "url": "https://github.com/itfkybb/gopeed-extension-telegram"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": ["*://t.me/*", "*://telegram.me/*"]
+      },
+      "entry": "index.js"
+    },
+    {
+      "event": "onStart",
+      "match": {
+        "urls": [
+          "*://*.telesco.pe/*",
+          "*://*.telegram-cdn.org/*",
+          "*://*/*file/bot*",
+          "*://127.0.0.1/*",
+          "*://localhost/*"
+        ]
+      },
+      "entry": "index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "ua",
+      "title": "User-Agent",
+      "description": "请求 Telegram 嵌入页时使用的 UA",
+      "type": "string",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "mode",
+      "title": "解析模式",
+      "description": "自动=公开消息优先网页预览（免登录、无转发），失败或私有频道才用 Bot；仅网页预览=免登录；仅 Bot API=覆盖文档/私有频道",
+      "type": "string",
+      "value": "auto",
+      "options": [
+        { "label": "自动", "value": "auto" },
+        { "label": "仅网页预览", "value": "web" },
+        { "label": "仅 Bot API", "value": "bot" }
+      ]
+    },
+    {
+      "name": "botToken",
+      "title": "Bot Token（可选）",
+      "description": "从 @BotFather 获取。填写后可下载文档/音频/私有频道消息",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "chatId",
+      "title": "转发目标 Chat ID（Bot 模式必填）",
+      "description": "forwardMessage 的目标聊天，可填自己的用户 ID（@userinfobot 查询）或私有群/频道 ID",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "botApiBase",
+      "title": "Bot API 地址（自建时填）",
+      "description": "自建 telegram-bot-api 时填写，如 http://127.0.0.1:8081；需配合 --local 启动并填写下面的「本地文件 HTTP 地址」才能解除 20MB 限制",
+      "type": "string",
+      "value": "https://api.telegram.org"
+    },
+    {
+      "name": "fileBase",
+      "title": "本地文件 HTTP 地址（自建 --local 服务器时填）",
+      "description": "把自建 telegram-bot-api 的 Bot 数据目录（--dir 下以机器人 ID 开头的文件夹）用静态 HTTP 服务暴露后填入，如 http://127.0.0.1:8082；用于下载超过 20MB 的文件",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "downloadThumb",
+      "title": "同时下载视频缩略图",
+      "description": "默认关闭，打开后视频会多出一张封面图",
+      "type": "boolean",
+      "value": false
+    }
+  ]
+}
